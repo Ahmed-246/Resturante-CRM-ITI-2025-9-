@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Create New Order (Step 1 of 2)</h1>
+    <hr>
+    <p>Select an existing customer or create a new one to begin a new order.</p>
+
+    <form method="post" class="card p-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="customer_select" class="form-label">Select Customer</label>
+            <select class="form-select" id="customer_select" name="customer" required>
+                {% for customer in customers %}
+                    <option value="{{ customer.id }}">{{ customer.name }} ({{ customer.phone }})</option>
+                {% empty %}
+                    <option disabled>No customers found. Please add one first.</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Start Order</button>
+        <a href="{% url 'orders:order_list' %}" class="btn btn-secondary mt-2">Cancel</a>
+    </form>
+{% endblock %}

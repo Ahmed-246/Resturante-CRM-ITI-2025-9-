@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Customer Details</h1>
+    <div class="card p-4 mb-4">
+        <h5>Name: {{ customer.name }}</h5>
+        <p><strong>Phone:</strong> {{ customer.phone }}</p>
+        {% if customer.email %}
+            <p><strong>Email:</strong> {{ customer.email }}</p>
+        {% endif %}
+    </div>
+
+    <h2>Orders</h2>
+    <hr>
+    {% if orders %}
+        <ul class="list-group">
+            {% for order in orders %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-0">Order #<a href="{% url 'orders:order_detail' order.order_id %}">{{ order.order_id }}</a></p>
+                        <small class="text-muted">{{ order.created_at|date:"F j, Y, P" }}</small>
+                    </div>
+                    <div>
+                        <span class="badge bg-success">${{ order.get_total_price }}</span>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">This customer has no orders yet.</p>
+    {% endif %}
+    <a href="{% url 'customers:customer_list' %}" class="btn btn-secondary mt-3">Back to Customers</a>
+{% endblock %}
